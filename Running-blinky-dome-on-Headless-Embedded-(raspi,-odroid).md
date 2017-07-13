@@ -1,0 +1,94 @@
+# Background
+blinky-dome can run on a raspi or odroid in headless mode.  A raspi can maintain a decent framerate when the number of pixels is small (like a bike or a totem) but struggles at larger sizes.  For those, an ODroid does the trick.
+
+The key with both is not to do any OpenGL stuff.  That's the part that will get you down to a framerate of like 10fps.
+
+Our two main dependencies are LX and P3LX:
+* LX
+* * Lighting engine that just churns out calcs
+* * No dependencies
+* P3LX
+* * GUI front-end around LX
+* * Runs processing and does OpenGL stuff
+
+So, headless mode in blinky-dome means "run LX but not P3LX".  Save the limitted compute for blinky calcs, not openGL rendering.  This is why the [configs](https://github.com/star-cats/blinky-dome/tree/master/src/main/java/com/github/starcats/blinkydome/configuration) in blinky-dome are separated into *Config and *GuiConfig -- the *Config's should have no P3LX dependency.
+
+## A bit more complicated: fake headless
+Now, the reality is even in headless, we DO have a processing dependency -- even without a GUI, we're using a bunch of processing utilities (image loading for color sampling, FFT, etc.).  This is a problem because Processing can run without a window driver, but it's hackish.  This means *we're going to jump through some hoops to make Processing run headless on raspi/odroid*.
+
+Now, even though we're running a Processing applet, we're not actually *rendering* anything using Processing. We just want it's utilities, but the way it's written requires it to be a Processing applet to access it's utilities.  "Headless" blinky-dome is actually just a 1x1px Processing window that doesn't draw anything.
+
+A future TODO would be to completely remove the Processing utils completely so blinky-dome headless is not at all a Processing applet.  
+
+# Provisioning a New Raspi/ODroid
+These is some common setup to do with a new linux image.  Use the most lightweight one for your platform (faster bootup times, etc.)
+
+## User Setup
+Optional, but good practice not to use root credentials.  This was done on odroid MATE, should be same on ubuntu flavors, your linux commands may vary.
+
+After logging in as root,
+
+```sh
+# change root user pw
+passwd
+
+sudo install vim
+useradd -d /home/starcat -m starcat
+passwd starcat
+sudo adduser starcat sudo
+```
+
+## SSH config
+```sh
+sudo su - starcat
+
+# <add your public SSH key to ~/.ssh for easy login>
+
+# Lockdown sshd per https://help.ubuntu.com/community/SSH/OpenSSH/Configuring
+sudo vim /etc/ssh/sshd_config
+# eg 
+# - set PasswordAuthentication no
+# - add DenyUsers root
+# - MaxStartups 2:60:10
+```
+
+## Hacks to Make Processing Work Headless
+Processing can run on a headless display if you give it a "virtual frame buffer".  These steps taken largely from  https://github.com/processing/processing/wiki/Running-without-a-Display
+
+```
+sudo apt-get update
+sudo apt-get install xvfb libxrender1 libxtst6 libxi6 
+sudo Xvfb :1 -screen 0 1024x768x24 &
+export DISPLAY=":1"
+```
+
+*Note the `export DISPLAY=":1"` line!* Any time you run a processing jar, this will have to be defined in the environment for Processing to be able to find the fame buffer.
+
+## Oracle JDK vs OpenJDK
+Without getting into a pissing fight about proprietary vs. open-source, last I tried it, the Oracle JDK performed better on ARM.  Got faster framerates with Oracle, and sound drivers worked with Oracle but not OpenJDK.  You should run Oracle JDK when running blinky-dome.
+
+Last I tried it, http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html was up to date:
+
+```sh
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+```
+
+## Misc Dependencies
+
+### Audio
+On Ubuntu MIN (but not Mate): Install pulseaudio to get sound-reactivity support:
+
+```sh
+sudo apt-get install pulseaudio
+```
+
+### Shell
+On Ubuntu MIN (not Mate): Make bash default shell
+
+```sh
+sudo vim /etc/passwd
+# add "/bin/bash" to starcat entry
+```
+
