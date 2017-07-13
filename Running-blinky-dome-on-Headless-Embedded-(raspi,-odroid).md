@@ -26,7 +26,7 @@ This is some common setup to do with a new linux image on your embedded device. 
 These commands were done on odroid MATE, should be same on ubuntu flavors, your linux commands may vary.
 
 ## User Setup
-Optional, but good practice not to use root credentials. 
+Optional, but good practice not to use root credentials.  Especially since we're going to be running a few executables. 
 
 After logging in as root,
 
@@ -39,6 +39,8 @@ useradd -d /home/starcat -m starcat
 passwd starcat
 sudo adduser starcat sudo
 ```
+
+(If you want to use a different user than `starcat`, **be sure to change the init.d scripts appropriately!**)
 
 ## SSH config
 ```sh
@@ -94,3 +96,40 @@ sudo vim /etc/passwd
 # add "/bin/bash" to starcat entry
 ```
 
+# Checkpoint: Start the jar
+If you got everything configured, go ahead and try to start the jar.
+
+Per the main README, build the fatjar: `./gradlew headlessShadowJar` and scp it from `build/libs/blinky-dome-headless-all.jar` onto your odroidpi.
+
+Then, on the odroidpi, first startup your virtual frame buffer to make Processing happy:
+
+`Xvfb :1 -screen 0 1024x768x24`
+
+Make sure pulseaudio is running.
+
+Finally, run blinky-dome with:
+
+`DISPLAY=\":1\" sudo java -jar blinky-dome-headless-all.jar`
+
+Note the `DISPLAY=\":1\"` Xvfb trick from above, and note you have to run as sudo to make things like fc-output work.
+
+Getting some blinky-blinks?  Great.  Now lets automate this so it all goes at startup.
+
+# Install init.d scripts
+
+To make everything startup automatically when you turn the device on (you're not going to be ssh'ing on-playa, are you?), we have a few init.d scripts.
+
+We'll be running three/four services:
+
+- `sc-Xvfb`: virtual frame buffer to make Processing happy
+- `sc-pulseaudio`: Audio driver to read mic levels
+- `sc-blinky-jar`: blinky-dome java
+- Optional: `sc-fcserver`: Fadecandy server if using fadecandy LED driver in your config
+
+SCP the scripts from https://github.com/star-cats/blinky-dome/tree/master/sc-initd-scripts onto your device, then follow the instructions on that README to get everything wired up for bootup.
+
+Per [sc-blinky-jar](https://github.com/star-cats/blinky-dome/blob/master/sc-initd-scripts/sc-blinky-jar#L13), you need to put your blinky-dome jar into `/etc/starcats/blinky-dome-headless-all.jar`
+
+And if running fadecandy, per [sc-fcserver](https://github.com/star-cats/blinky-dome/blob/master/sc-initd-scripts/sc-fcserver#L13), put your `bin/fcserver-rpi` into `/etc/starcats/fcserver-rpi` (even though it's called `-rpi`, it's really `-arm`, so it works on ODROID).
+
+To test: run `sudo service fc-XXX start`.  If it all works, reboot your device and things should start blinking after a minute.
