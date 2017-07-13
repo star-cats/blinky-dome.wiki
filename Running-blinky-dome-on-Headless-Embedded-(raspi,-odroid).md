@@ -11,7 +11,7 @@ Our two main dependencies are LX and P3LX:
   * GUI front-end around LX
   * Runs processing and does OpenGL stuff
 
-So, headless mode in blinky-dome means "run LX but not P3LX".  Save the limitted compute for blinky calcs, not openGL rendering.  This is why the [configs](https://github.com/star-cats/blinky-dome/tree/master/src/main/java/com/github/starcats/blinkydome/configuration) in blinky-dome are separated into *Config and *GuiConfig -- the *Config's should have no P3LX dependency.
+So, headless mode in blinky-dome means "run LX but not P3LX".  Save your limited CPU cycles for doing blinky calcs, not openGL rendering.  This is why the [configs](https://github.com/star-cats/blinky-dome/tree/master/src/main/java/com/github/starcats/blinkydome/configuration) in blinky-dome are separated into `*Config` and `*GuiConfig extends *Config` classes -- the `*Config`'s should have no P3LX dependencies on them.
 
 ## A bit more complicated: fake headless
 Now, the reality is even in headless, we DO have a processing dependency -- even without a GUI, we're using a bunch of processing utilities (image loading for color sampling, FFT, etc.).  This is a problem because Processing can run without a window driver, but it's hackish.  This means *we're going to jump through some hoops to make Processing run headless on raspi/odroid*.
