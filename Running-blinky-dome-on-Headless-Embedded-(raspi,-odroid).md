@@ -16,7 +16,7 @@ So, headless mode in blinky-dome means "run LX but not P3LX".  Save your limited
 ## A bit more complicated: fake headless
 Now, the reality is even in headless, we DO have a processing dependency -- even without a GUI, we're using a bunch of processing utilities (image loading for color sampling, FFT, etc.).  This is a problem because Processing can run without a window driver, but it's hackish.  This means *we're going to jump through some hoops to make Processing run headless on raspi/odroid*.
 
-Now, even though we're running a Processing applet, we're not actually *rendering* anything using Processing. We just want it's utilities, but the way it's written requires it to be a Processing applet to access it's utilities.  "Headless" blinky-dome is actually just a 1x1px Processing window that doesn't draw anything.
+Now, even though we're technically running a Processing applet even in headless, we're not actually *rendering* anything using Processing. We just want it's utilities, but the way its written requires the app to be a Processing applet to access it's utilities.  "Headless" blinky-dome is actually just a 1x1px Processing window that doesn't draw anything.  The problem is because it is _a_ window, it needs a window driver.  That's where the hacks are gonna come in.
 
 A future TODO would be to completely remove the Processing utils completely so blinky-dome headless is not at all a Processing applet.  
 
