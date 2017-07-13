@@ -5,11 +5,11 @@ The key with both is to not do any OpenGL stuff.  That's the part that will drop
 
 Our two main dependencies are LX and P3LX:
 * LX
-** Lighting engine that just churns out calcs
-** No dependencies
+  * Lighting engine that just churns out calcs
+  * No dependencies
 * P3LX
-** GUI front-end around LX
-** Runs processing and does OpenGL stuff
+  * GUI front-end around LX
+  * Runs processing and does OpenGL stuff
 
 So, headless mode in blinky-dome means "run LX but not P3LX".  Save the limitted compute for blinky calcs, not openGL rendering.  This is why the [configs](https://github.com/star-cats/blinky-dome/tree/master/src/main/java/com/github/starcats/blinkydome/configuration) in blinky-dome are separated into *Config and *GuiConfig -- the *Config's should have no P3LX dependency.
 
