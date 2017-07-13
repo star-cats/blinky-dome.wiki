@@ -21,10 +21,12 @@ Now, even though we're technically running a Processing applet even in headless,
 A future TODO would be to completely remove the Processing utils completely so blinky-dome headless is not at all a Processing applet.  
 
 # Provisioning a New Raspi/ODroid
-These is some common setup to do with a new linux image.  Use the most lightweight one for your platform (faster bootup times, etc.)
+This is some common setup to do with a new linux image on your embedded device.  Use the most lightweight distro for your platform (faster bootup times, more cpu spent on blinky calcs, etc.).  eg use one that doesn't come with an xwindow GUI... you're not going to be running this with the GUI, so don't waste resources on anything more than a command line.
+
+These commands were done on odroid MATE, should be same on ubuntu flavors, your linux commands may vary.
 
 ## User Setup
-Optional, but good practice not to use root credentials.  This was done on odroid MATE, should be same on ubuntu flavors, your linux commands may vary.
+Optional, but good practice not to use root credentials. 
 
 After logging in as root,
 
@@ -62,7 +64,7 @@ sudo Xvfb :1 -screen 0 1024x768x24 &
 export DISPLAY=":1"
 ```
 
-*Note the `export DISPLAY=":1"` line!* Any time you run a processing jar, this will have to be defined in the environment for Processing to be able to find the fame buffer.
+**Note the `export DISPLAY=":1"` line!** Any time you run a processing jar, this will have to be defined in the environment for Processing to be able to find the fame buffer.  We'll add it to a bootup script later.
 
 ## Oracle JDK vs OpenJDK
 Without getting into a pissing fight about proprietary vs. open-source, last I tried it, the Oracle JDK performed better on ARM.  Got faster framerates with Oracle, and sound drivers worked with Oracle but not OpenJDK.  You should run Oracle JDK when running blinky-dome.
