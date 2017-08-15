@@ -71,6 +71,17 @@ export DISPLAY=":1"
 ## Oracle JDK vs OpenJDK
 Without getting into a pissing fight about proprietary vs. open-source, last I tried it, the Oracle JDK performed better on ARM.  Got faster framerates with Oracle, and sound drivers worked with Oracle but not OpenJDK.  You should run Oracle JDK when running blinky-dome.
 
+Rasbian [now ships with Oracle java](https://www.raspberrypi.org/blog/oracle-java-on-raspberry-pi/), but min (headless) distros might not have it.  To get it,
+
+```
+sudo apt-get install oracle-java8-jdk
+```
+
+When all is working, you should be able to run `java --version` and see Oracle JDK.
+
+## Non Raspian
+This is instructions I found that worked for non-rasbian oracle JDK:
+
 Last I tried it, http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html was up to date:
 
 ```sh
