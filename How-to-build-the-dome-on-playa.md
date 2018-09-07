@@ -24,7 +24,7 @@ It would be best to attach wiring harnesses with reusable velcro straps. In the 
 
 ## Test Triangles
 
-We probably lost some triangles. While those are being wired up, someone can go through all of the bins and test to see if they work. You can use something like (this controller)[https://www.amazon.com/BTF-Lighting-Wireless-Bluetooth-Controller-SP105E/dp/B06XXCC17Y/ref=sr_1_2?ie=UTF8&qid=1536359272&sr=8-2&keywords=apa102+controller&tag=02-x-20] to do so. When testing, test a bunch at a time until you are positive you have a triangle with a good input; then use that triangle to test the output of other triangles in question.
+We probably lost some triangles. While those are being wired up, someone can go through all of the bins and test to see if they work. You can use something like [this controller](https://www.amazon.com/BTF-Lighting-Wireless-Bluetooth-Controller-SP105E/dp/B06XXCC17Y/ref=sr_1_2?ie=UTF8&qid=1536359272&sr=8-2&keywords=apa102+controller&tag=02-x-20) to do so. When testing, test a bunch at a time until you are positive you have a triangle with a good input; then use that triangle to test the output of other triangles in question.
 
 The main thing to look out for here are triangles with bad output (this is fine), and those that don't work at all. Mark the bad output ones with tape, and in the next step instruct people that they should go at the end of harnesses (the nodes with smaller wire nuts).
 
