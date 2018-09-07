@@ -10,7 +10,7 @@ Have two teams, consisting of the following people:
 
 * 1 person with an impact driver
 * 1 person with a wrench
-* 3-4 people to hold the freely dangling edges of the dome.
+* 3-4 people to hold the freely dangling edges of the dome. **THEY NEED WORK GLOVES**
 
 Each node will need: 1 bolt, 2 washers, 5-6 edge struts, then 2 washers, a lock washer, and a nut. Due to variation in how each conduit was pressed, in order to get the nut to fit you might have to hold the edges in a strange orientation. Then use the impact driver to get the nut onto the bolt, and fix it from there.
 
@@ -24,13 +24,13 @@ It would be best to attach wiring harnesses with reusable velcro straps. In the 
 
 ## Test Triangles
 
-We probably lost some triangles. While those are being wired up, someone can go through all of the bins and test to see if they work. You can use something like ![https://www.amazon.com/BTF-Lighting-Wireless-Bluetooth-Controller-SP105E/dp/B06XXCC17Y/ref=sr_1_2?ie=UTF8&qid=1536359272&sr=8-2&keywords=apa102+controller&tag=02-x-20](this) to do so. When testing, test a bunch at a time until you are positive you have a triangle with a good input; then use that triangle to test the output of other triangles in question.
+We probably lost some triangles. While those are being wired up, someone can go through all of the bins and test to see if they work. You can use something like (this controller)[https://www.amazon.com/BTF-Lighting-Wireless-Bluetooth-Controller-SP105E/dp/B06XXCC17Y/ref=sr_1_2?ie=UTF8&qid=1536359272&sr=8-2&keywords=apa102+controller&tag=02-x-20] to do so. When testing, test a bunch at a time until you are positive you have a triangle with a good input; then use that triangle to test the output of other triangles in question.
 
 The main thing to look out for here are triangles with bad output (this is fine), and those that don't work at all. Mark the bad output ones with tape, and in the next step instruct people that they should go at the end of harnesses (the nodes with smaller wire nuts).
 
 ## Wire up Triangles
 
-Use [https://www.amazon.com/Tensile-Strength-Flurhrt-Outdoor-Resistant/dp/B06XD17W7W/ref=pd_sim_60_2?_encoding=UTF8&pd_rd_i=B06XD17W7W&pd_rd_r=d7c7f82c-b2ed-11e8-a3d9-8f6065affc51&pd_rd_w=Pn2TM&pd_rd_wg=8kK6W&pf_rd_i=desktop-dp-sims&pf_rd_m=ATVPDKIKX0DER&pf_rd_p=18bb0b78-4200-49b9-ac91-f141d61a1780&pf_rd_r=B53J76AD3QK0HGH8ZT5P&pf_rd_s=desktop-dp-sims&pf_rd_t=40701&psc=1&refRID=B53J76AD3QK0HGH8ZT5P&dpID=51pm3m8pl6L&preST=_SY300_QL70_&dpSrc=detail&tag=02-x-20](12-inch zip ties) for this, and make sure they aren't hella thick, so they go through the pre-drilled corners of each acrylic triangle.
+Use [12-inch zip ties](https://www.amazon.com/Tensile-Strength-Flurhrt-Outdoor-Resistant/dp/B06XD17W7W/ref=pd_sim_60_2?_encoding=UTF8&pd_rd_i=B06XD17W7W&pd_rd_r=d7c7f82c-b2ed-11e8-a3d9-8f6065affc51&pd_rd_w=Pn2TM&pd_rd_wg=8kK6W&pf_rd_i=desktop-dp-sims&pf_rd_m=ATVPDKIKX0DER&pf_rd_p=18bb0b78-4200-49b9-ac91-f141d61a1780&pf_rd_r=B53J76AD3QK0HGH8ZT5P&pf_rd_s=desktop-dp-sims&pf_rd_t=40701&psc=1&refRID=B53J76AD3QK0HGH8ZT5P&dpID=51pm3m8pl6L&preST=_SY300_QL70_&dpSrc=detail&tag=02-x-20) for this, and make sure they aren't hella thick, so they go through the pre-drilled corners of each acrylic triangle.
 
 ## Power the dome
 
